@@ -721,7 +721,7 @@ def resolve(d, sid, mode):
             s["retry"] = s.get("digest")  # repeats the run that failed (this artifact) once; `started` stays
         t.state["status"] = "resolved"
         t.save()
-        t.log("resolved", stage=sid, mode=mode)
+        t.log("resolved", stage=sid, mode=mode, by=getpass.getuser())
         return 0
     old = signal.signal(signal.SIGTERM, lambda sig, _frame: sys.exit(128 + sig))
     try:
